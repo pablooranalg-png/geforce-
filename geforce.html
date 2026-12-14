@@ -1,0 +1,99 @@
+tainer">
+    <header>
+      <div class="badge">مشغل فيديو HTML5</div>
+      <h1>شرح إعداد وتشغيل محاكي GeForce NOW على الهاتف</h1>
+      <p class="subtitle">تأكد من وضع ملف الفيديو <code>geforce.mp4</code> في نفس المجلد مع هذا الملف.</p>
+    </header>
+
+    <section class="player-card" aria-label="مشغل الفيديو">
+      <div class="video-wrapper">
+        <video id="geforceVideo" controls preload="metadata">
+          <source src="geforce.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل وسائط الفيديو HTML5.
+        </video>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button class="primary" id="playPauseBtn" type="button">تشغيل / إيقاف</button>
+          <button id="rewindBtn" type="button">رجوع 10 ثوانٍ</button>
+          <button id="forwardBtn" type="button">تقديم 10 ثوانٍ</button>
+          <button id="fullscreenBtn" type="button">ملء الشاشة</button>
+        </div>
+        <div class="file-hint">مصدر الفيديو: <code>geforce.mp4</code></div>
+      </div>
+
+      <p class="notice">
+        ملاحظة: إذا فتحت الملف مباشرة من جهازك (<code>file://</code>) ولم يظهر الفيديو، شغّله عبر خادم محلي (مثل Live Server أو <code>python -m http.server</code>).
+      </p>
+    </section>
+
+    <section class="chapters-card" aria-label="مقاطع الشرح">
+      <h2>الانتقال السريع إلى مقاطع الشرح</h2>
+      <div class="chapters-list">
+        <button class="chapter-btn" type="button" data-time="0">
+          <span>مقدمة عن المحاكي والألعاب</span>
+          <span class="chapter-time">00:00</span>
+        </button>
+        <button class="chapter-btn" type="button" data-time="35">
+          <span>التحميل من كروم وتفعيل VPN</span>
+          <span class="chapter-time">00:35</span>
+        </button>
+        <button class="chapter-btn" type="button" data-time="112">
+          <span>إعدادات المحاكي وتخطي الطابور</span>
+          <span class="chapter-time">01:52</span>
+        </button>
+        <button class="chapter-btn" type="button" data-time="174">
+          <span>تسجيل الدخول وتشغيل اللعبة</span>
+          <span class="chapter-time">02:54</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const video = document.getElementById("geforceVideo");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const rewindBtn = document.getElementById("rewindBtn");
+    const forwardBtn = document.getElementById("forwardBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const chapterButtons = document.querySelectorAll(".chapter-btn");
+
+    playPauseBtn.addEventListener("click", () => {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+
+    rewindBtn.addEventListener("click", () => {
+      video.currentTime = Math.max(0, video.currentTime - 10);
+    });
+
+    forwardBtn.addEventListener("click", () => {
+      if (!isNaN(video.duration)) {
+        video.currentTime = Math.min(video.duration, video.currentTime + 10);
+      } else {
+        video.currentTime += 10;
+      }
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (video.requestFullscreen) {
+        video.requestFullscreen();
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen();
+      }
+    });
+
+    chapterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetTime = parseFloat(btn.dataset.time || "0");
+        video.currentTime = targetTime;
+        video.play();
+      });
+    });
+  </script>
+</body>
+</html>
